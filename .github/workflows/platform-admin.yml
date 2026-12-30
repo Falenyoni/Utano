@@ -1,0 +1,49 @@
+name: Platform admin validation
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/utano-admin/**'
+      - '.github/workflows/platform-admin.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: utano_platform_test
+          POSTGRES_USER: utano_test
+          POSTGRES_PASSWORD: disposable-test-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U utano_test -d utano_platform_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      UTANO_PLATFORM_TEST_DB: Host=127.0.0.1;Port=5432;Database=utano_platform_test;Username=utano_test;Password=disposable-test-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build Utano.slnx --configuration Release
+      - run: dotnet test tests/Utano.Integration.Tests/Utano.Integration.Tests.csproj --configuration Release --no-build
+  admin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/utano-admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run check
+      - run: npm test

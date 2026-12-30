@@ -13,6 +13,7 @@ public class IdentityDbContext(DbContextOptions<IdentityDbContext> options) : Db
     public DbSet<Permission> Permissions { get; set; }
     public DbSet<UserRoleAssignment> UserRoles { get; set; }
     public DbSet<PracticeFeature> PracticeFeatures { get; set; }
+    public DbSet<PlatformSubscriptionAudit> PlatformSubscriptionAudits { get; set; }
     public DbSet<PasswordResetToken> PasswordResetTokens { get; set; }
     public DbSet<EmailVerificationToken> EmailVerificationTokens { get; set; }
 

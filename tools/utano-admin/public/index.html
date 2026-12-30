@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Practices | Utano administration</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Utano Platform administration">
+      <span class="brand-mark" aria-hidden="true">u.</span>
+      <span>utano<span class="brand-dot">.</span><small>Platform administration</small></span>
+    </a>
+    <nav aria-label="Platform navigation">
+      <a class="nav-current" href="/" aria-current="page">Practices</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p id="operator">Restricted access</p>
+      <a href="/cdn-cgi/access/logout">Sign out</a>
+    </div>
+  </aside>
+  <main>
+    <header class="header">
+      <div><p class="crumb">Platform administration</p><h1>Practices</h1></div>
+      <button id="refresh" class="secondary" type="button">Refresh</button>
+    </header>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section class="metrics" aria-label="Practice overview">
+      <article><span>Total practices</span><strong id="total-metric">...</strong></article>
+      <article><span>Professional tier</span><strong id="pro-metric">...</strong></article>
+      <article><span>Active trials</span><strong id="trial-metric">...</strong></article>
+      <article><span>Awaiting verification</span><strong id="pending-metric">...</strong></article>
+    </section>
+    <section class="panel" aria-labelledby="directory-heading">
+      <div class="panel-header">
+        <div><h2 id="directory-heading">Practice directory</h2><p>Manage plans and trial dates. No patient records are displayed.</p></div>
+        <form id="search-form">
+          <label class="sr-only" for="search">Search practices</label>
+          <input id="search" placeholder="Search practice name" type="search" maxlength="200">
+          <button type="submit" class="secondary">Search</button>
+        </form>
+      </div>
+      <div class="table-wrap" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Practice</th><th scope="col">Plan</th><th scope="col">Subscription</th><th scope="col">Expiry</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="practices"><tr><td colspan="5">Loading practices...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pagination"><p id="results">Loading...</p><div><button id="prev" class="secondary" disabled>Previous</button><button id="next" class="secondary" disabled>Next</button></div></div>
+    </section>
+  </main>
+  <dialog id="manage-dialog" aria-labelledby="manage-title">
+    <div class="dialog-header"><div><p class="crumb">Subscription management</p><h2 id="manage-title">Practice</h2></div><button id="close-manage" class="secondary" aria-label="Close">Close</button></div>
+    <p id="current-plan" class="current-plan"></p>
+    <form id="manage-form">
+      <label for="action">Action</label>
+      <select id="action" required><option value="">Choose an action</option><option value="extend-trial">Extend a Professional trial</option><option value="restart-trial">Restart an expired trial</option><option value="set-plan">Set subscription plan</option></select>
+      <div id="days-field" hidden><label for="days">Trial days</label><input id="days" type="number" min="1" max="365" value="30"></div>
+      <div id="tier-field" hidden><label for="tier">Plan</label><select id="tier"><option value="Starter">Starter</option><option value="Professional">Professional</option></select></div>
+      <div id="expiry-field" hidden><label for="expiry">Professional expiration date</label><input id="expiry" type="date"><p class="helper">Recorded as the end of the selected day in UTC. Billing and automatic expiry enforcement are not configured here.</p></div>
+      <label for="reason">Reason for change</label>
+      <textarea id="reason" minlength="5" maxlength="500" required placeholder="e.g. Pilot trial extension agreed with practice" rows="3"></textarea>
+      <p class="helper">Do not include patient information. Changes are recorded in audit history.</p>
+      <label class="confirm"><input type="checkbox" id="confirm" required> I confirm this change to the selected practice.</label>
+      <div role="alert" id="manage-error" class="notice" hidden></div>
+      <div class="dialog-actions"><button type="button" id="cancel-manage" class="secondary">Cancel</button><button type="submit" id="apply" class="primary">Apply change</button></div>
+    </form>
+  </dialog>
+  <dialog id="audit-dialog" aria-labelledby="audit-title">
+    <div class="dialog-header"><h2 id="audit-title">Subscription history</h2><button id="close-audit" class="secondary">Close</button></div>
+    <p class="helper">Recent actions recorded by this portal. Earlier SQL and legacy API changes may not appear.</p>
+    <div id="audit-items" class="audit-list" aria-live="polite">Loading...</div>
+  </dialog>
+</body>
+</html>

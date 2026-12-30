@@ -104,6 +104,48 @@ namespace Utano.Module.Identity.Migrations
                     b.ToTable("Permissions", "identity");
                 });
 
+            modelBuilder.Entity("Utano.Module.Identity.Domain.Entities.PlatformSubscriptionAudit", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Actor")
+                        .IsRequired()
+                        .HasMaxLength(254)
+                        .HasColumnType("character varying(254)");
+
+                    b.Property<string>("After")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Before")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset>("OccurredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("PracticeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PracticeId", "OccurredAt");
+
+                    b.ToTable("PlatformSubscriptionAudits", "identity");
+                });
+
             modelBuilder.Entity("Utano.Module.Identity.Domain.Entities.Practice", b =>
                 {
                     b.Property<Guid>("Id")
